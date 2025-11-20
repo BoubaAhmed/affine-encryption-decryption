@@ -271,7 +271,7 @@ else:  # A propos
         Où **a⁻¹** est l'inverse multiplicatif de **a** modulo 26
         """)
     
-    with st.expander("Contraintes sur les cles"):
+    with st.expander("✅ Contraintes sur les clés"):
         st.markdown("""
         1. **Clé multiplicative (a)** : 
            - Doit être coprime avec 26 (pgcd(a, 26) = 1)
@@ -282,34 +282,34 @@ else:  # A propos
            - Fonctionne comme le chiffre de César lorsque a=1
         """)
     
-    with st.expander("Securite"):
+    with st.expander("🛡️ Sécurité"):
         st.markdown("""
-        Le chiffrement affine est **facile a casser** en utilisant :
-        - **Attaque par force brute** : Il y a seulement 12 * 26 = 312 cles possibles
-        - **Analyse de frequence** : Les motifs linguistiques sont preserves
+        Le chiffrement affine est **facile à casser** en utilisant :
+        - **Attaque par force brute** : Il y a seulement 12 × 26 = 312 clés possibles
+        - **Analyse de fréquence** : Les motifs linguistiques sont préservés
         
-        ATTENTION: Ne pas utiliser pour des donnees sensibles !
+        ⚠️ **Ne pas utiliser pour des données sensibles !**
         """)
     
-    with st.expander("Exemple Complet"):
+    with st.expander("📖 Exemple Complet"):
         st.markdown("""
-        **Parametres :** a = 5, b = 8
+        **Paramètres :** a = 5, b = 8
         
         **Chiffrer "A" :**
-        - x = 0 (A est le 1er caractere)
-        - C(0) = (5 * 0 + 8) mod 26 = 8
+        - x = 0 (A est le 1er caractère)
+        - C(0) = (5 × 0 + 8) mod 26 = 8
         - Index 8 = "I"
-        - Donc A -> I
+        - Donc A → I
         
-        **Dechiffrer "I" :**
-        - y = 8 (I est le 9e caractere)
-        - a-inverse = 21 (inverse de 5 mod 26)
-        - x = 21 * (8 - 8) mod 26 = 0
+        **Déchiffrer "I" :**
+        - y = 8 (I est le 9e caractère)
+        - a⁻¹ = 21 (inverse de 5 mod 26)
+        - x = 21 × (8 - 8) mod 26 = 0
         - Index 0 = "A"
-        - Donc I -> A
+        - Donc I → A
         """)
     
-    with st.expander("Cles Valides pour 'a'"):
+    with st.expander("🔑 Clés Valides pour 'a'"):
         cles_valides = CiphreAffine.lister_cles_valides()
         
         # Créer un tableau avec les inverses
@@ -318,7 +318,7 @@ else:  # A propos
             cipher_temp = CiphreAffine(a_val, 0)
             tableau_cles.append({
                 "a": a_val,
-                "a-inverse (inverse mod 26)": cipher_temp.a_inverse,
+                "a⁻¹ (inverse mod 26)": cipher_temp.a_inverse,
                 "pgcd(a, 26)": math.gcd(a_val, 26)
             })
         
