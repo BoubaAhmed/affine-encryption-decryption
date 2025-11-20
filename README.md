@@ -219,4 +219,3 @@ Ce projet est fourni à titre éducatif.
 ---
 
 **Note :** Pour toute question ou amélioration, consultez le code source commenté.
-"# affine-encryption-decryption" 
