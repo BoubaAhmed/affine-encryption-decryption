@@ -92,16 +92,8 @@ if mode == "Chiffrer":
                     "Texte chiffré :",
                     value=texte_chiffre,
                     height=150,
-                    disabled=True,
                     key="texte_chiffre_output"
                 )
-                
-                # Copier le résultat
-                st.write("Cliquez sur le bouton pour copier :")
-                col_copy, _ = st.columns(2)
-                with col_copy:
-                    if st.button("Copier le texte chiffre", key="copy_chiffre"):
-                        st.success("Copie dans le presse-papiers!")
                 
             except ValueError as e:
                 st.error(f"Erreur : {str(e)}")
@@ -186,15 +178,8 @@ elif mode == "Dechiffrer":
                     "Texte déchiffré :",
                     value=texte_dechiffre,
                     height=150,
-                    disabled=True,
                     key="texte_dechiffre_output"
                 )
-                
-                # Copier le résultat
-                col_copy, _ = st.columns(2)
-                with col_copy:
-                    if st.button("Copier le texte dechiffre", key="copy_dechiffre"):
-                        st.success("Copie dans le presse-papiers!")
                 
             except ValueError as e:
                 st.error(f"Erreur : {str(e)}")
@@ -271,9 +256,9 @@ else:  # A propos
         Où **a⁻¹** est l'inverse multiplicatif de **a** modulo 26
         """)
     
-    with st.expander("✅ Contraintes sur les clés"):
+    with st.expander("Contraintes sur les clés"):
         st.markdown("""
-        1. **Clé multiplicative (a)** : 
+        1. **Clé multiplicative (a)** :
            - Doit être coprime avec 26 (pgcd(a, 26) = 1)
            - Valeurs valides : 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25
         
@@ -282,7 +267,7 @@ else:  # A propos
            - Fonctionne comme le chiffre de César lorsque a=1
         """)
     
-    with st.expander("🛡️ Sécurité"):
+    with st.expander("Sécurité"):
         st.markdown("""
         Le chiffrement affine est **facile à casser** en utilisant :
         - **Attaque par force brute** : Il y a seulement 12 × 26 = 312 clés possibles
@@ -291,7 +276,7 @@ else:  # A propos
         ⚠️ **Ne pas utiliser pour des données sensibles !**
         """)
     
-    with st.expander("📖 Exemple Complet"):
+    with st.expander("Exemple Complet"):
         st.markdown("""
         **Paramètres :** a = 5, b = 8
         
@@ -309,7 +294,7 @@ else:  # A propos
         - Donc I → A
         """)
     
-    with st.expander("🔑 Clés Valides pour 'a'"):
+    with st.expander("Clés Valides pour 'a'"):
         cles_valides = CiphreAffine.lister_cles_valides()
         
         # Créer un tableau avec les inverses
@@ -328,7 +313,7 @@ else:  # A propos
 st.markdown("---")
 st.markdown("""
 <div style='text-align: center'>
-    <p><strong>Projet Cryptographie - Module de Sécurité</strong></p>
-    <p>Master SIE - Semestre 3</p>
+    <p><strong>Projet Cryptographie - Module de Sécurité et Cryptographie</strong></p>
+    <p>Master SIE - ENS Meknes - Semestre 3</p>
 </div>
 """, unsafe_allow_html=True)

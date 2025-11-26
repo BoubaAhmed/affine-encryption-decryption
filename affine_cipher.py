@@ -11,7 +11,6 @@ Où :
 import math
 from typing import Tuple, Optional
 
-
 class CiphreAffine:
     """Classe pour gérer le chiffrement et déchiffrement affine"""
     
